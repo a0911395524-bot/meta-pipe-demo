@@ -1,6 +1,6 @@
 # Search plan
 
-Status: draft — databases and access to be confirmed by the PI.
+Status: databases confirmed by the PI on 2026-12-19 (PubMed, Scopus, Embase, CENTRAL + trial registries); API access for Scopus/Embase pending.
 
 ## Sources
 
@@ -8,9 +8,9 @@ Status: draft — databases and access to be confirmed by the PI.
 |---|---|---|
 | PubMed/MEDLINE | mandatory | `eutils.ncbi.nlm.nih.gov` allowed in the `meta-pipe-demo` cloud environment; API key optional |
 | Scopus | mandatory | needs `SCOPUS_API_KEY` (institutional Elsevier access) |
-| Embase | optional (recommended) | via Elsevier API or institutional Embase.com export |
-| Cochrane CENTRAL | optional (recommended) | manual export |
-| ClinicalTrials.gov, WHO ICTRP | recommended | unpublished/registry results |
+| Embase | included (PI decision) | via Elsevier API or institutional Embase.com export |
+| Cochrane CENTRAL | included (PI decision) | manual export |
+| ClinicalTrials.gov, WHO ICTRP | included | unpublished/registry results |
 | Reference lists of included RCTs and of prior SR/MA (PMIDs 36912745, 36445826, 36439520, 36611262, 37693901, 34211585) | recommended | backward citation chasing |
 
 ## Limits

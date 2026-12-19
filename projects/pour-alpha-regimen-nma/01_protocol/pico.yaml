@@ -56,7 +56,7 @@ estimand:
   scale_of_interpretation: "Relative effect (RR) and absolute risk per 1,000 (baseline risk: pooled placebo-arm risk, by surgery type)"
   mid:
     value: "RR 0.75 (≈25% relative reduction); absolute 50 fewer per 1,000 at a 20% baseline risk"
-    source: "PROVISIONAL: GRADE default threshold for appreciable benefit (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93); to be confirmed by the review team"
+    source: "GRADE default threshold for appreciable benefit (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93); adopted by the PI 2026-12-19"
   pre_specified_effect_modifiers:
     - surgery_type        # orthopaedic vs pelvic (and arthroplasty / spine / hip fracture / gynaecologic / anorectal)
     - male_proportion
@@ -73,7 +73,7 @@ analysis_plan:
     - name: "POUR incidence"
       measure: RR
       mid: 0.75
-      mid_source: "PROVISIONAL GRADE default (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93); confirm before registration"
+      mid_source: "GRADE default (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93); adopted by the PI 2026-12-19"
     - name: "Catheterisation for retention"
       measure: RR
       mid: 0.75
@@ -81,15 +81,15 @@ analysis_plan:
     - name: "Hypotension / orthostatic hypotension"
       measure: RR
       mid: 1.25
-      mid_source: "PROVISIONAL GRADE default (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93)"
+      mid_source: "GRADE default (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93); adopted by the PI 2026-12-19"
     - name: "Urinary tract infection"
       measure: RR
       mid: 1.25
-      mid_source: "PROVISIONAL GRADE default (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93)"
+      mid_source: "GRADE default (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93); adopted by the PI 2026-12-19"
     - name: "Length of hospital stay"
       measure: MD
       mid: 0.5
-      mid_source: "PROVISIONAL: half a day, review-team judgement; to be confirmed"
+      mid_source: "Review-team judgement (half a day changes discharge timing in ERAS pathways); adopted by the PI 2026-12-19"
   timepoints:
     applicable: false
     reason: >-

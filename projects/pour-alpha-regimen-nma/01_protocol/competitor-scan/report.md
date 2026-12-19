@@ -7,13 +7,13 @@ Records registered in more than one registry are grouped as one review (`same re
 
 | Candidate | Decision | Active overlaps | Equivalent reviews | To adjudicate | Reason |
 |---|---|---|---|---|---|
-| pour-alpha-regimen-nma | **PENDING_REVIEW** | 0 | 0 | 0 | manual gates not yet assessed: connected_rct_network, transitivity, substantive_novelty |
+| pour-alpha-regimen-nma | **PENDING_REVIEW** | 0 | 0 | 0 | manual gates not yet assessed: connected_rct_network, transitivity |
 
 ## pour-alpha-regimen-nma — PENDING_REVIEW
 
 Alpha-1 blocker regimens (timing, duration, dose) for preventing postoperative urinary retention after orthopaedic and pelvic surgery: a network meta-analysis of randomised controlled trials
 
-- manual gates not yet assessed: connected_rct_network, transitivity, substantive_novelty
+- manual gates not yet assessed: connected_rct_network, transitivity
 
 **PROSPERO, title overlap HIGH (6)** — confirm or dismiss under `adjudications`:
 - [CRD420261361145](https://www.crd.york.ac.uk/PROSPERO/view/CRD420261361145) 2026 · Discontinued · adjudicated different — Prophylactic Alpha-1 Antagonists for Prevention of Postoperative Urinary Retention in Elective Total Joint Arthroplasty: A Systematic Review and Meta-Analysis of Randomized Controlled Trials

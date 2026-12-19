@@ -22,10 +22,10 @@ candidates:
       outcomes: ["incidence of POUR", "catheterisation", "hypotension", "adverse events"]
       exclude_terms: ["inguinal hernia", "hernia repair", "postpartum", "caesarean", "cesarean",
                       "acute urinary retention secondary to benign prostatic hyperplasia", "trial without catheter"]
-    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: null}
+    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: true}  # novelty confirmed by PI 2026-12-19; other two set at Stage 03b
     # Adjudicated 2026-12-19 from PROSPERO record titles and status (the public record shows title + status only)
     # and, where published, the PubMed abstract. All are class-level pairwise reviews; none compares regimens.
-    # PROVISIONAL: to be confirmed by the PI.
+    # Confirmed by the PI on 2026-12-19.
     adjudications:
       CRD420261542145: {verdict: different, note: "inguinal hernia population (excluded here); class-level alpha-blocker vs control, pairwise"}
       CRD420251242659: {verdict: different, note: "sugammadex vs neostigmine; intervention outside this network"}

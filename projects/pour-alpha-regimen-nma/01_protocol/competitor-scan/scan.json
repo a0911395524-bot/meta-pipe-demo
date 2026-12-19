@@ -1,6 +1,6 @@
 {
   "meta": {
-    "scanned_at": "2026-12-19T07:00:58+00:00",
+    "scanned_at": "2026-12-19T07:35:11+00:00",
     "positive_control": {
       "ok": true,
       "accession": "CRD420251083802",
@@ -27,7 +27,7 @@
       "title": "Alpha-1 blocker regimens (timing, duration, dose) for preventing postoperative urinary retention after orthopaedic and pelvic surgery: a network meta-analysis of randomised controlled trials",
       "decision": "PENDING_REVIEW",
       "reasons": [
-        "manual gates not yet assessed: connected_rct_network, transitivity, substantive_novelty"
+        "manual gates not yet assessed: connected_rct_network, transitivity"
       ],
       "checks": {
         "prospero": [
@@ -564,7 +564,7 @@
         "manual_gates": {
           "connected_rct_network": null,
           "transitivity": null,
-          "substantive_novelty": null
+          "substantive_novelty": true
         }
       },
       "prospero_hits": [
