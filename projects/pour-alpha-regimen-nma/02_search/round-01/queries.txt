@@ -1,0 +1,16 @@
+# Round 01 search strategies — pour-alpha-regimen-nma
+# Concept blocks: (1) urinary retention AND (2) alpha-1 adrenergic antagonists AND (3) RCT filter.
+# Surgery type is applied at screening, not in the search (sensitivity-maximising).
+
+[pubmed]
+(("Urinary Retention"[Mesh] OR "urinary retention"[tiab] OR "retention of urine"[tiab] OR "urine retention"[tiab] OR "voiding dysfunction"[tiab] OR "voiding difficulty"[tiab] OR "bladder retention"[tiab] OR POUR[tiab] OR "Urinary Catheterization"[Mesh] OR catheterization[tiab] OR catheterisation[tiab] OR recatheterization[tiab] OR recatheterisation[tiab])
+AND
+("Adrenergic alpha-1 Receptor Antagonists"[Mesh] OR "Adrenergic alpha-Antagonists"[Mesh] OR "Adrenergic alpha-Antagonists"[Pharmacological Action] OR tamsulosin[tiab] OR alfuzosin[tiab] OR silodosin[tiab] OR prazosin[tiab] OR doxazosin[tiab] OR terazosin[tiab] OR phenoxybenzamine[tiab] OR naftopidil[tiab] OR urapidil[tiab] OR "alpha blocker"[tiab] OR "alpha blockers"[tiab] OR "alpha-blocker"[tiab] OR "alpha-blockers"[tiab] OR "alpha-blockade"[tiab] OR "alpha blockade"[tiab] OR "alpha-adrenergic antagonist"[tiab] OR "alpha-adrenergic antagonists"[tiab] OR "alpha adrenergic blocker"[tiab] OR "alpha-adrenergic blockers"[tiab] OR "alpha-1 antagonist"[tiab] OR "alpha-1 antagonists"[tiab] OR "alpha1-blocker"[tiab] OR "alpha1-blockers"[tiab] OR "alpha-1 blocker"[tiab] OR "alpha-1 blockers"[tiab] OR "alpha 1 blocker"[tiab] OR "α-blocker"[tiab] OR "α1-blocker"[tiab])
+AND
+(randomized controlled trial[pt] OR controlled clinical trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR "drug therapy"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab]))
+NOT (animals[mh] NOT humans[mh])
+
+[ctgov]
+query.cond: urinary retention
+query.intr: tamsulosin OR alfuzosin OR silodosin OR prazosin OR doxazosin OR terazosin OR phenoxybenzamine OR naftopidil OR alpha-blocker OR alpha blocker OR alpha-adrenergic antagonist
+filter.advanced: AREA[DesignAllocation]RANDOMIZED

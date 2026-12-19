@@ -41,7 +41,16 @@ def format_authors(author_list: List[Dict[str, Any]]) -> str:
     if not author_list:
         return ""
     names = []
+    flat: List[Any] = []
     for author in author_list:
+        # Some records parse with a nested list (e.g. a repeated AuthorList); flatten one level.
+        if isinstance(author, list):
+            flat.extend(author)
+        else:
+            flat.append(author)
+    for author in flat:
+        if not hasattr(author, "get"):
+            continue
         last = author.get("LastName")
         initials = author.get("Initials")
         if last and initials:

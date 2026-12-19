@@ -1,0 +1,112 @@
+{
+  "round": "round-01",
+  "selected_sources": [
+    "pubmed",
+    "ctgov"
+  ],
+  "databases": [
+    {
+      "database": "pubmed",
+      "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "status": "unverified",
+      "issue": "Missing executed query or search date",
+      "query": "((\"Urinary Retention\"[Mesh] OR \"urinary retention\"[tiab] OR \"retention of urine\"[tiab] OR \"urine retention\"[tiab] OR \"voiding dysfunction\"[tiab] OR \"voiding difficulty\"[tiab] OR \"bladder retention\"[tiab] OR POUR[tiab] OR \"Urinary Catheterization\"[Mesh] OR catheterization[tiab] OR catheterisation[tiab] OR recatheterization[tiab] OR recatheterisation[tiab]) AND (\"Adrenergic alpha-1 Receptor Antagonists\"[Mesh] OR \"Adrenergic alpha-Antagonists\"[Mesh] OR \"Adrenergic alpha-Antagonists\"[Pharmacological Action] OR tamsulosin[tiab] OR alfuzosin[tiab] OR silodosin[tiab] OR prazosin[tiab] OR doxazosin[tiab] OR terazosin[tiab] OR phenoxybenzamine[tiab] OR naftopidil[tiab] OR urapidil[tiab] OR \"alpha blocker\"[tiab] OR \"alpha blockers\"[tiab] OR \"alpha-blocker\"[tiab] OR \"alpha-blockers\"[tiab] OR \"alpha-blockade\"[tiab] OR \"alpha blockade\"[tiab] OR \"alpha-adrenergic antagonist\"[tiab] OR \"alpha-adrenergic antagonists\"[tiab] OR \"alpha adrenergic blocker\"[tiab] OR \"alpha-adrenergic blockers\"[tiab] OR \"alpha-1 antagonist\"[tiab] OR \"alpha-1 antagonists\"[tiab] OR \"alpha1-blocker\"[tiab] OR \"alpha1-blockers\"[tiab] OR \"alpha-1 blocker\"[tiab] OR \"alpha-1 blockers\"[tiab] OR \"alpha 1 blocker\"[tiab] OR \"\u03b1-blocker\"[tiab] OR \"\u03b11-blocker\"[tiab]) AND (randomized controlled trial[pt] OR controlled clinical trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab])) NOT (animals[mh] NOT humans[mh])",
+      "query_hash": "af52ac3262fcd31989e038464241e44b9d72c3889921bb63fefab9d405ad84ac",
+      "params": {
+        "- Merged": "832 \u2192 deduplicated (DOI/PMID/title): **831** (`dedupe.bib`, `dedupe.log`).",
+        "- Abstract enrichment": "779/831 (93.7%) with abstract (PubMed 751, OpenAlex 28); 52 unavailable \u2192 screen as *unclear*, advance to full text.",
+        "- Sensitivity check": "all 14 known eligible-looking RCTs identified in scoping (PMIDs 30982761, 34387038, 33894146,",
+        "- NCBI contact email": "a generic client address was used (no personal data sent).",
+        "- Tooling fix": "`pubmed_fetch.py` crashed on records whose AuthorList parses as a nested list; flattened one level.",
+        "**Status**": "round-01 is *partial*. Scopus (pipeline minimum) and the other databases will be added to this round"
+      },
+      "log_path": "log.md",
+      "export": "results.bib",
+      "export_sha256": "b301863c4dd957e0260bae245503259a818def17e621ea86767e78f91d2ee1a6"
+    },
+    {
+      "database": "scopus",
+      "endpoint": "https://api.elsevier.com/content/search/scopus",
+      "status": "not_run",
+      "issue": "Source not selected for this round",
+      "query": "",
+      "query_hash": "1107e6d9e0d67de77afb535282747ff9e6da9104a8c5b85bda99be66102374b0",
+      "params": {},
+      "log_path": "scopus.log",
+      "export": "scopus.bib",
+      "export_sha256": null
+    },
+    {
+      "database": "embase",
+      "endpoint": "https://api.elsevier.com/content/embase/article",
+      "status": "not_run",
+      "issue": "Source not selected for this round",
+      "query": "",
+      "query_hash": "1107e6d9e0d67de77afb535282747ff9e6da9104a8c5b85bda99be66102374b0",
+      "params": {},
+      "log_path": "embase.log",
+      "export": "embase.bib",
+      "export_sha256": null
+    },
+    {
+      "database": "cochrane",
+      "endpoint": "https://api.cochrane.org/reviews",
+      "status": "not_run",
+      "issue": "Source not selected for this round",
+      "query": "",
+      "query_hash": "1107e6d9e0d67de77afb535282747ff9e6da9104a8c5b85bda99be66102374b0",
+      "params": {},
+      "log_path": "cochrane.log",
+      "export": "cochrane.bib",
+      "export_sha256": null
+    },
+    {
+      "database": "ctgov",
+      "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+      "status": "not_run",
+      "issue": "Missing search log or export",
+      "query": "query.cond: urinary retention query.intr: tamsulosin OR alfuzosin OR silodosin OR prazosin OR doxazosin OR terazosin OR phenoxybenzamine OR naftopidil OR alpha-blocker OR alpha blocker OR alpha-adrenergic antagonist filter.advanced: AREA[DesignAllocation]RANDOMIZED",
+      "query_hash": "365983144ac2c0dfe0bf85f27d6bdb2c7b8109de973de0e87136c72eb3a8081c",
+      "params": {},
+      "log_path": "ctgov_log.txt",
+      "export": "ctgov.bib",
+      "export_sha256": null
+    },
+    {
+      "database": "zotero",
+      "endpoint": "https://api.zotero.org",
+      "status": "not_run",
+      "issue": "Source not selected for this round",
+      "query": "",
+      "query_hash": "1107e6d9e0d67de77afb535282747ff9e6da9104a8c5b85bda99be66102374b0",
+      "params": {},
+      "log_path": "zotero.log",
+      "export": "zotero.bib",
+      "export_sha256": null
+    },
+    {
+      "database": "cinahl",
+      "endpoint": "https://research.ebsco.com (manual export)",
+      "status": "not_run",
+      "issue": "Source not selected for this round",
+      "query": "",
+      "query_hash": "1107e6d9e0d67de77afb535282747ff9e6da9104a8c5b85bda99be66102374b0",
+      "params": {},
+      "log_path": "cinahl.log",
+      "export": "cinahl.bib",
+      "export_sha256": null
+    },
+    {
+      "database": "central",
+      "endpoint": "https://www.cochranelibrary.com/central (manual export)",
+      "status": "not_run",
+      "issue": "Source not selected for this round",
+      "query": "",
+      "query_hash": "1107e6d9e0d67de77afb535282747ff9e6da9104a8c5b85bda99be66102374b0",
+      "params": {},
+      "log_path": "central.log",
+      "export": "central.bib",
+      "export_sha256": null
+    }
+  ]
+}
