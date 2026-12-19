@@ -1,0 +1,10 @@
+Alpha-1 blocker regimens for preventing postoperative urinary retention (POUR) after orthopaedic and pelvic surgery: a network meta-analysis of randomised controlled trials.
+
+骨科與骨盆手術後尿滯留（POUR）之藥物預防比較：網狀統合分析（以 α1 阻斷劑給藥方案為節點）
+
+Population: adults undergoing orthopaedic surgery (hip/knee arthroplasty, spine surgery, hip-fracture or other lower-limb surgery) or pelvic surgery (gynaecologic, urogynaecologic/pelvic-floor, anorectal).
+Interventions (network nodes = regimens): alpha-1 blockers classified by timing of first dose (preoperative vs postoperative), duration (single dose vs multi-day course), and dose; tamsulosin and other alpha-1 blockers.
+Comparator: placebo or no prophylaxis (reference node).
+Primary outcome: incidence of POUR. Key harm: hypotension/orthostatic hypotension.
+Design: randomised controlled trials only.
+Pre-specified effect modifier: surgery type (orthopaedic vs pelvic), plus sex, anaesthesia type and POUR definition.

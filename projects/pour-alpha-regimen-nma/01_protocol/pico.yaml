@@ -1,0 +1,114 @@
+population:
+  description: >-
+    Adults (>=18 y) undergoing elective or urgent orthopaedic surgery (primary or revision hip/knee arthroplasty,
+    spine surgery, hip-fracture or other lower-limb surgery) or pelvic surgery (gynaecologic incl. hysterectomy,
+    urogynaecologic/pelvic-floor incl. prolapse repair and mid-urethral sling, anorectal incl. haemorrhoidectomy).
+  age_range: ">=18 years"
+  condition: "Prevention of postoperative urinary retention (POUR)"
+intervention:
+  description: >-
+    Prophylactic alpha-1 adrenergic antagonist (tamsulosin, alfuzosin, silodosin, prazosin, doxazosin, terazosin,
+    phenoxybenzamine) given perioperatively. Network nodes are regimens defined by timing of first dose and duration
+    (see 01_protocol/eligibility.md, "Node definitions"); dose is examined as a node split / sensitivity analysis.
+comparison:
+  description: "Placebo or no prophylaxis (reference node); any other alpha-1 blocker regimen (head-to-head)"
+outcomes:
+  primary:
+    - name: "POUR incidence"
+      type: "binary"
+      unit: "patients with POUR as defined by trial (inability to void requiring catheterisation, or bladder scan volume above trial threshold)"
+  secondary:
+    - {name: "Catheterisation for retention (intermittent or indwelling)", type: binary, unit: patients}
+    - {name: "Indwelling catheter re-insertion", type: binary, unit: patients}
+    - {name: "Urinary tract infection", type: binary, unit: patients}
+    - {name: "Post-void residual volume", type: continuous, unit: mL}
+    - {name: "Time to first spontaneous void", type: continuous, unit: hours}
+    - {name: "Length of hospital stay", type: continuous, unit: days}
+setting:
+  timeframe: "Index hospitalisation / first 72 h after surgery (as reported)"
+  geography: "Any"
+study_types:
+  include: ["Randomised controlled trials (parallel or multi-arm), any language, full text or trial-registry results"]
+  exclude: ["Quasi-randomised and non-randomised studies", "Cross-over trials", "Conference abstracts without extractable data",
+            "Trials in urological surgery, inguinal hernia repair, obstetric/caesarean or postpartum populations",
+            "Treatment (not prevention) of established retention"]
+analysis_type:
+  preliminary: "nma_candidate"
+  confirmed: ""
+  confirmation_stage: ""
+  rationale: >-
+    >=3 regimen nodes (placebo/no prophylaxis, preoperative single dose, preoperative-start multi-day, postoperative-start)
+    share a common comparator. Most trials are expected to be regimen-vs-placebo (star network), so connectivity,
+    node sizes and transitivity must be confirmed after screening (Stage 03b); fallback is pairwise class-level MA
+    with regimen as a subgroup/meta-regression covariate.
+  single_arm_proportion: "0%"
+  transitivity_plausible: "uncertain"
+  network_connected: "unknown"
+registration:
+  status: "pending"
+  registry: "PROSPERO"
+  id: ""
+  date: ""
+estimand:
+  target_population: "Adults undergoing orthopaedic or pelvic surgery as represented in the included trials"
+  summary_measure: "RR (marginal, trial-level), with absolute risk difference per 1,000"
+  intercurrent_events: "Treatment policy (as randomised); per-protocol data used only in sensitivity analysis"
+  scale_of_interpretation: "Relative effect (RR) and absolute risk per 1,000 (baseline risk: pooled placebo-arm risk, by surgery type)"
+  mid:
+    value: "RR 0.75 (≈25% relative reduction); absolute 50 fewer per 1,000 at a 20% baseline risk"
+    source: "PROVISIONAL: GRADE default threshold for appreciable benefit (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93); to be confirmed by the review team"
+  pre_specified_effect_modifiers:
+    - surgery_type        # orthopaedic vs pelvic (and arthroplasty / spine / hip fracture / gynaecologic / anorectal)
+    - male_proportion
+    - mean_age
+    - anaesthesia_type    # spinal/neuraxial vs general
+    - intrathecal_opioid
+    - pour_definition     # clinical vs bladder-scan threshold
+    - bph_or_luts_excluded
+    - catheter_strategy   # routine indwelling catheter vs none
+    - baseline_risk       # placebo-arm POUR risk
+analysis_plan:
+  reference: "Placebo / no prophylaxis"
+  outcomes:
+    - name: "POUR incidence"
+      measure: RR
+      mid: 0.75
+      mid_source: "PROVISIONAL GRADE default (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93); confirm before registration"
+    - name: "Catheterisation for retention"
+      measure: RR
+      mid: 0.75
+      mid_source: "As for POUR incidence"
+    - name: "Hypotension / orthostatic hypotension"
+      measure: RR
+      mid: 1.25
+      mid_source: "PROVISIONAL GRADE default (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93)"
+    - name: "Urinary tract infection"
+      measure: RR
+      mid: 1.25
+      mid_source: "PROVISIONAL GRADE default (Guyatt GH et al. J Clin Epidemiol 2011;64:1283-93)"
+    - name: "Length of hospital stay"
+      measure: MD
+      mid: 0.5
+      mid_source: "PROVISIONAL: half a day, review-team judgement; to be confirmed"
+  timepoints:
+    applicable: false
+    reason: >-
+      POUR is a single in-hospital event assessed during the immediate postoperative period (usually the first
+      24-72 h); trials report one assessment, so no time-point selection rule is needed. Assessment window is
+      extracted and used as a covariate.
+  harms_outcomes:
+    - "Hypotension / orthostatic hypotension"
+    - "Dizziness or syncope"
+    - "Falls"
+    - "Any adverse event"
+    - "Discontinuation due to adverse events"
+  restrictions:
+    - male_only           # many tamsulosin trials enrol men only
+    - female_only         # pelvic-floor / gynaecologic trials
+    - surgery_subtype_only
+  software: "R: netmeta (frequentist NMA), gemtc/JAGS (Bayesian sensitivity), meta, dmetar; nmakit for figures"
+certainty:
+  framework: "CINeMA (NMA) with Core GRADE wording"
+  nma_conclusions: "minimally contextualised"
+  rob_tool: "RoB 2"
+  rob_me: true

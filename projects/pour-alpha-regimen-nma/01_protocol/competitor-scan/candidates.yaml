@@ -1,0 +1,41 @@
+# Stage 00 competitor scan input for pour-alpha-regimen-nma.
+# Run from tooling/python:
+#   uv run ../../ma-topic-intake/scripts/topic_competitor_scan.py \
+#     --candidates ../../projects/pour-alpha-regimen-nma/01_protocol/competitor-scan/candidates.yaml \
+#     --project pour-alpha-regimen-nma
+scan:
+  registry_years: 3
+  review_years: 3
+  positive_control: CRD420251083802
+
+candidates:
+  - id: pour-alpha-regimen-nma
+    title: "Alpha-1 blocker regimens (timing, duration, dose) for preventing postoperative urinary retention after orthopaedic and pelvic surgery: a network meta-analysis of randomised controlled trials"
+    review_question: "Among adults undergoing orthopaedic or pelvic (gynaecologic, urogynaecologic, anorectal) surgery, which alpha-1 blocker regimen (pre- vs postoperative start, single vs multi-day, dose) best prevents POUR compared with placebo/no prophylaxis, and at what cost in hypotension and other harms?"
+    analysis: nma
+    pico:
+      condition: ["postoperative urinary retention", "post-operative urinary retention", "POUR"]
+      population: ["adults undergoing orthopaedic (arthroplasty, spine, hip fracture) or pelvic (gynaecologic, urogynaecologic, anorectal) surgery"]
+      intervention: ["tamsulosin", "alpha-blocker", "alpha-blockers", "alpha blockers", "alpha-adrenergic", "alpha-1",
+                     "alfuzosin", "silodosin", "prazosin", "doxazosin", "terazosin", "phenoxybenzamine"]
+      comparator: ["placebo", "no prophylaxis", "standard care"]
+      outcomes: ["incidence of POUR", "catheterisation", "hypotension", "adverse events"]
+      exclude_terms: ["inguinal hernia", "hernia repair", "postpartum", "caesarean", "cesarean",
+                      "acute urinary retention secondary to benign prostatic hyperplasia", "trial without catheter"]
+    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: null}
+    # Adjudicated 2026-12-19 from PROSPERO record titles and status (the public record shows title + status only)
+    # and, where published, the PubMed abstract. All are class-level pairwise reviews; none compares regimens.
+    # PROVISIONAL: to be confirmed by the PI.
+    adjudications:
+      CRD420261542145: {verdict: different, note: "inguinal hernia population (excluded here); class-level alpha-blocker vs control, pairwise"}
+      CRD420251242659: {verdict: different, note: "sugammadex vs neostigmine; intervention outside this network"}
+      CRD42024566663: {verdict: different, note: "sugammadex; intervention outside this network (published as PMID 41013221?)"}
+      CRD42024513552: {verdict: different, note: "sugammadex; intervention outside this network"}
+      CRD42023409388: {verdict: different, note: "closest record: alpha-blockers vs control in orthopaedic patients, class-level pairwise, published 2023 (PMID 37693901, null result); no regimen comparison, no pelvic surgery"}
+      CRD42022340724: {verdict: different, note: "tamsulosin vs control, all surgery, pairwise; completed and published 2023 (PMID 36912745)"}
+      CRD42022325494: {verdict: different, note: "inguinal hernia population (excluded here); pairwise"}
+      CRD42022311809: {verdict: different, note: "alpha-antagonists vs control, all surgery, pairwise; completed"}
+      CRD42021295187: {verdict: different, note: "tamsulosin vs control, all surgery, pairwise; completed"}
+      PMID:41013221: {verdict: different, note: "sugammadex SR/MA; intervention outside this network"}
+      CRD420261361145: {verdict: different, note: "Discontinued in PROSPERO; total joint arthroplasty only; class-level alpha-1 antagonist vs control, pairwise"}
+      CRD42017053774: {verdict: different, note: "registered 2016, still 'Ongoing' but stale; class-level alpha-1 blocker vs control, all surgery; no regimen comparison"}
